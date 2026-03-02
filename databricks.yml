@@ -29,19 +29,21 @@ targets:
     mode: development
     default: true
     workspace:
-      host: https://dbc-d1e5c0dc-d5fd.cloud.databricks.com
+      host: https://adb-1407292930079634.14.azuredatabricks.net
+      profile: playground
     variables:
-      catalog: workspace
-      schema: ${workspace.current_user.short_name}
+      catalog: epical_playground
+      schema: aizek_playground
   prod:
     mode: production
     workspace:
-      host: https://dbc-d1e5c0dc-d5fd.cloud.databricks.com
+      host: https://adb-1407292930079634.14.azuredatabricks.net
       # We explicitly deploy to /Workspace/Users/aizekgarayev@gmail.com to make sure we only have a single copy.
-      root_path: /Workspace/Users/aizekgarayev@gmail.com/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Users/aizek.garayev@epicalgroup.com/.bundle/${bundle.name}/${bundle.target}
+      profile: playground
     variables:
-      catalog: workspace
+      catalog: epical_playground
       schema: prod
     permissions:
-      - user_name: aizekgarayev@gmail.com
+      - user_name: aizek.garayev@epicalgroup.com
         level: CAN_MANAGE
