@@ -11,7 +11,29 @@ include:
 artifacts:
   python_artifact:
     type: whl
-    build: py -m build --wheel
+    build: poetry build -f wheel
+
+resources:
+  jobs:
+    wheel-job:
+      name: wheel-job
+      tasks:
+        - task_key: wheel-task
+          new_cluster:
+            spark_version: 13.3.x-scala2.12
+            node_type_id: Standard_DS3_v2
+            data_security_mode: USER_ISOLATION
+            num_workers: 1
+          python_wheel_task:
+            entry_point: main
+            package_name: dabs_demo
+            parameters:
+              - "--catalog"
+              - "${var.catalog}"
+              - "--schema"
+              - "${var.schema}"
+          libraries:
+            - whl: ./dist/*.whl
 
 # Variable declarations. These variables are assigned in the dev/prod targets below.
 variables:

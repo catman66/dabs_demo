@@ -1,0 +1,35 @@
+resources:
+  jobs:
+    main_job:
+      name: orders_processing
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+
+      job_clusters:
+        - job_cluster_key: job_cluster
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: Standard_D4ds_v5
+            data_security_mode: SINGLE_USER
+            num_workers: 2
+
+            # cluster log delivery to your UC volume
+            cluster_log_conf:
+              volumes:
+                destination: /Volumes/epical_playground/aizek_playground/playground_logs/cluster-logs
+
+      tasks:
+        - task_key: run_orders
+          job_cluster_key: job_cluster
+          python_wheel_task:
+            package_name: dabs_demo
+            entry_point: main
+            parameters:
+              - "--catalog"
+              - "${var.catalog}"
+              - "--schema"
+              - "${var.schema}"
